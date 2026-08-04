@@ -1,0 +1,23 @@
+class NumMatrix:
+
+    def __init__(self, matrix: List[List[int]]):
+        rows, cols = len(matrix), len(matrix[0])
+
+        self.result = [[0] * (cols + 1) for _ in range(rows + 1)]
+
+        for i in range(rows):
+            for j in range(cols):
+                self.result[i + 1][j + 1] = (
+                    matrix[i][j]
+                    + self.result[i + 1][j]
+                    + self.result[i][j + 1]
+                    - self.result[i][j]
+                )
+
+    def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:
+        return (
+            self.result[row2 + 1][col2 + 1]
+            - self.result[row1][col2 + 1]
+            - self.result[row2 + 1][col1]
+            + self.result[row1][col1]
+        )
